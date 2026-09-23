@@ -24,6 +24,7 @@ nix build .#sing-box-beta
 - `bilibili-video-downloader`
 - `chatgpt`
 - `hello-nur`
+- `mimo-code`
 - `sing-box-beta`
 - `tonghuashun`
 

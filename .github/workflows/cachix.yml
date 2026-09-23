@@ -29,6 +29,7 @@ jobs:
           # - tonghuashun
           - deepseek-harness
           - chatgpt
+          - mimo-code
 
     steps:
       - name: Checkout

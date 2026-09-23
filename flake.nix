@@ -33,12 +33,14 @@
           chatgpt = nurPkgs.chatgpt;
           deepseek-harness = nurPkgs.deepseek-harness;
           hello-nur = nurPkgs.hello-nur;
+          mimo-code = nurPkgs.mimo-code;
           sing-box-beta = nurPkgs.sing-box-beta;
           tonghuashun = nurPkgs.tonghuashun;
         };
 
         checks = {
           hello-nur = nurPkgs.hello-nur;
+          mimo-code = nurPkgs.mimo-code;
         };
 
         devShells.default = pkgs.mkShell {
