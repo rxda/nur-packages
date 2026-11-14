@@ -40,10 +40,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = lib.fakeHash;
+    hash = "sha256-U8B7b01NCLlrN4rNwAuFct3O2ran785stCHSnsujCHE=";
   };
 
-  cargoHash = lib.fakeHash;
+  cargoHash = "sha256-sg8AOH3w9k0k9SXq29SebZcCc8mwSqTTscKd87rd5yw=";
 
   nativeBuildInputs = [
     pkg-config
