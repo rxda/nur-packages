@@ -29,12 +29,14 @@
           chatgpt = nurPkgs.chatgpt;
           deepseek-harness = nurPkgs.deepseek-harness;
           mimo-code = nurPkgs.mimo-code;
+          openidea = nurPkgs.openidea;
           sing-box-beta = nurPkgs.sing-box-beta;
           workbuddy = nurPkgs.workbuddy;
         };
 
         checks = {
           mimo-code = nurPkgs.mimo-code;
+          openidea = nurPkgs.openidea;
           workbuddy = nurPkgs.workbuddy;
         };
 

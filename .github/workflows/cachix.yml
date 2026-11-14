@@ -8,7 +8,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # The hash-resolution step may push the pinned hashes back to the branch.
+  contents: write
 
 concurrency:
   group: cachix-${{ github.ref }}
@@ -18,7 +19,9 @@ jobs:
   build:
     name: Build ${{ matrix.package }}
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    # openidea compiles ~1000 Rust crates with thin LTO from source, so its
+    # matrix leg needs more than the two hours enough for the binary repacks.
+    timeout-minutes: 360
 
     strategy:
       fail-fast: false
@@ -29,6 +32,7 @@ jobs:
           - deepseek-harness
           - chatgpt
           - mimo-code
+          - openidea
 
     steps:
       - name: Checkout
@@ -44,6 +48,76 @@ jobs:
         with:
           name: rxda-cache
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      # Fixed-output derivations (source tarball, pnpm store, cargo vendor) must
+      # carry a real hash. When a package still has lib.fakeHash placeholders,
+      # let Nix tell us the value: it prints "got: sha256-..." on a mismatch.
+      # Resolve them in dependency order (source first) and record them in the
+      # job summary so they can be copied back into the checked-in expression.
+      # This step only fetches inputs; compilation happens in "Build package".
+      - name: Resolve fixed-output hashes
+        id: resolve-hashes
+        run: |
+          set -uo pipefail
+          file="pkgs/${{ matrix.package }}/default.nix"
+          if [ ! -f "$file" ] || ! grep -q 'lib.fakeHash' "$file"; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          resolved=""
+          for _ in 1 2 3 4 5; do
+            grep -q 'lib.fakeHash' "$file" || break
+            set +e
+            # Serialise the fixed-output builds so each run reports exactly one
+            # mismatch; otherwise two hashes can appear in an arbitrary order.
+            nix build .#${{ matrix.package }} --no-link --max-jobs 1 2>&1 | tee /tmp/nix-hash.log
+            set -e
+            got="$(grep -oE 'got:[[:space:]]+sha256-[A-Za-z0-9+/=]+' /tmp/nix-hash.log | head -n 1 | awk '{print $NF}')"
+            if [ -z "$got" ]; then
+              break
+            fi
+            echo "Resolved $got"
+            python3 - "$file" "$got" <<'PY'
+          import pathlib
+          import sys
+
+          path, got = pathlib.Path(sys.argv[1]), sys.argv[2]
+          text = path.read_text()
+          assert "lib.fakeHash" in text, "no placeholder left"
+          path.write_text(text.replace("lib.fakeHash", f'"{got}"', 1))
+          PY
+            resolved="$resolved $got"
+          done
+
+          {
+            echo "### Fixed-output hashes for ${{ matrix.package }}"
+            printf '%s\n' $resolved
+            echo
+            echo "Copy these into \`pkgs/${{ matrix.package }}/default.nix\` to keep the checked-in derivation reproducible."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if grep -q 'lib.fakeHash' "$file"; then
+            echo "::error::unresolved lib.fakeHash placeholders remain in $file"
+            tail -40 /tmp/nix-hash.log
+            exit 1
+          fi
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Keep the checked-in expression reproducible: a derivation that still
+      # contains placeholders would fail for anyone building this repo directly.
+      # "[skip ci]" stops this push from triggering another build run.
+      - name: Pin resolved hashes
+        if: steps.resolve-hashes.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "pkgs/${{ matrix.package }}/default.nix"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(nur): pin ${{ matrix.package }} fixed-output hashes [skip ci]"
+          git pull --rebase --autostash || true
+          git push origin "HEAD:${{ github.ref_name }}" \
+            || echo "::warning::could not push pinned hashes; copy them from the job summary"
 
       - name: Compute package hash
         id: package-hash
