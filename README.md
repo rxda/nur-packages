@@ -15,26 +15,22 @@ Personal NUR repository skeleton.
 
 ```sh
 nix flake check
-nix build .#hello-nur
 nix build .#sing-box-beta
+nix build .#workbuddy
 ```
 
 ## Packages
 
 - `bilibili-video-downloader`
 - `chatgpt`
-- `hello-nur`
 - `mimo-code`
 - `sing-box-beta`
-- `tonghuashun`
+- `workbuddy`
 
-`tonghuashun` are unfree. `tonghuashun` also depends on OpenSSL 1.1, so consumers may need to set:
+`workbuddy` is unfree, so consumers may need to set:
 
 ```nix
 {
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.permittedInsecurePackages = [
-    "openssl-1.1.1w"
-  ];
 }
 ```

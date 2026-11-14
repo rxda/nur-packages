@@ -19,28 +19,23 @@
           inherit system;
           config = {
             allowUnfree = true;
-            permittedInsecurePackages = [
-              "openssl-1.1.1w"
-            ];
           };
         };
         nurPkgs = import ./default.nix { inherit pkgs; };
       in
       {
         packages = {
-          default = nurPkgs.hello-nur;
           bilibili-video-downloader = nurPkgs.bilibili-video-downloader;
           chatgpt = nurPkgs.chatgpt;
           deepseek-harness = nurPkgs.deepseek-harness;
-          hello-nur = nurPkgs.hello-nur;
           mimo-code = nurPkgs.mimo-code;
           sing-box-beta = nurPkgs.sing-box-beta;
-          tonghuashun = nurPkgs.tonghuashun;
+          workbuddy = nurPkgs.workbuddy;
         };
 
         checks = {
-          hello-nur = nurPkgs.hello-nur;
           mimo-code = nurPkgs.mimo-code;
+          workbuddy = nurPkgs.workbuddy;
         };
 
         devShells.default = pkgs.mkShell {
