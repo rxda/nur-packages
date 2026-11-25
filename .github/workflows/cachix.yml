@@ -19,8 +19,6 @@ jobs:
   build:
     name: Build ${{ matrix.package }}
     runs-on: ubuntu-latest
-    # openidea compiles ~1000 Rust crates with thin LTO from source, so its
-    # matrix leg needs more than the two hours enough for the binary repacks.
     timeout-minutes: 360
 
     strategy:
@@ -32,7 +30,7 @@ jobs:
           - deepseek-harness
           - chatgpt
           - mimo-code
-          - openidea
+          - dbx
 
     steps:
       - name: Checkout
