@@ -29,8 +29,9 @@ jobs:
           - sing-box-beta
           - deepseek-harness
           - chatgpt
-          - mimo-code
           - dbx
+          - libfprint
+          - fprinted
 
     steps:
       - name: Checkout

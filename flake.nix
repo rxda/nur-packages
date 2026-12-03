@@ -28,15 +28,16 @@
           bilibili-video-downloader = nurPkgs.bilibili-video-downloader;
           chatgpt = nurPkgs.chatgpt;
           deepseek-harness = nurPkgs.deepseek-harness;
+          fprinted = nurPkgs.fprinted;
           dbx = nurPkgs.dbx;
-          mimo-code = nurPkgs.mimo-code;
+          libfprint = nurPkgs.libfprint;
           sing-box-beta = nurPkgs.sing-box-beta;
           workbuddy = nurPkgs.workbuddy;
         };
 
         checks = {
           dbx = nurPkgs.dbx;
-          mimo-code = nurPkgs.mimo-code;
+          libfprint = nurPkgs.libfprint;
           workbuddy = nurPkgs.workbuddy;
         };
 
