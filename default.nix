@@ -9,7 +9,7 @@ in
 {
   lib = import ./lib { inherit pkgs; };
   inherit libfprint;
-  fprinted = callPackage ./pkgs/fprinted { inherit libfprint; };
+  fprintd = callPackage ./pkgs/fprintd { inherit libfprint; };
   modules = import ./modules;
   overlays = import ./overlays;
 

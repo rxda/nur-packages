@@ -24,7 +24,7 @@
 }:
 
 stdenv.mkDerivation (finalAttrs: {
-  pname = "fprinted";
+  pname = "fprintd";
   # 1.94.5 requires libfprint >= 1.94.9; the 0c1a fork is based on 1.94.7.
   version = "1.94.3";
   outputs = [

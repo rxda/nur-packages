@@ -25,13 +25,13 @@ nix build .#workbuddy
 - `bilibili-video-downloader`
 - `chatgpt`
 - `deepseek-harness`
-- `fprinted`
+- `fprintd`
 - `libfprint`
 - `dbx`
 - `sing-box-beta`
 - `workbuddy`
 
-`libfprint` builds the [`libfprint-0c1a`](https://github.com/pustoslov/libfprint-0c1a) fork, and `fprinted` is the matching fprintd daemon built against it.
+`libfprint` builds the [`libfprint-0c1a`](https://github.com/pustoslov/libfprint-0c1a) fork, and `fprintd` is the matching daemon built against it.
 
 `dbx` repackages the upstream x86_64 Linux Debian binary directly; it does not build DBX from source.
 
