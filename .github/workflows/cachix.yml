@@ -27,11 +27,10 @@ jobs:
         package:
           # - bilibili-video-downloader
           - sing-box-beta
-          - deepseek-harness
-          - chatgpt
           - dbx
           - libfprint
           - fprintd
+          - orca
 
     steps:
       - name: Checkout

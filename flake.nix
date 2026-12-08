@@ -26,11 +26,10 @@
       {
         packages = {
           bilibili-video-downloader = nurPkgs.bilibili-video-downloader;
-          chatgpt = nurPkgs.chatgpt;
-          deepseek-harness = nurPkgs.deepseek-harness;
           fprintd = nurPkgs.fprintd;
           dbx = nurPkgs.dbx;
           libfprint = nurPkgs.libfprint;
+          orca = nurPkgs.orca;
           sing-box-beta = nurPkgs.sing-box-beta;
           workbuddy = nurPkgs.workbuddy;
         };
