@@ -34,6 +34,7 @@
   libXfixes,
   libXrandr,
   libxkbcommon,
+  mesa,
   nspr,
   nss,
   pango,
@@ -139,6 +140,7 @@ stdenv.mkDerivation (finalAttrs: {
     libXfixes
     libXrandr
     libxkbcommon
+    mesa
     nspr
     nss
     pango
@@ -224,6 +226,16 @@ stdenv.mkDerivation (finalAttrs: {
       --set-default ORCA_COMPUTER_DESKTOP_SCRIPT_PROVIDER_PATH "$out/libexec/orca-computer-use.py"
       --suffix PATH : "${lib.makeBinPath runtimeTools}"
       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
+      # NixOS builds mesa's libgbm with a hard-coded
+      # /run/opengl-driver/lib/gbm backends path, so by default the GPU stack
+      # dlopens the host's drivers from the system mesa. When the host nixpkgs
+      # is newer than the one this package was built with, those drivers
+      # demand a newer glibc than the bundled Electron links against and the
+      # load fails with "version `GLIBC_2.4x' not found". Point both the gbm
+      # backends and the DRI drivers at the mesa in this closure so the
+      # driver stack matches the glibc Electron runs on.
+      --set-default GBM_BACKENDS_PATH "${mesa}/lib/gbm"
+      --set-default LIBGL_DRIVERS_PATH "${mesa}/lib/dri"
     )
     makeWrapper "$out/lib/Orca/orca-ide" "$out/bin/orca-ide" "''${launcherArgs[@]}"
     wrapProgram "$out/lib/Orca/resources/bin/orca-ide" "''${launcherArgs[@]}"
