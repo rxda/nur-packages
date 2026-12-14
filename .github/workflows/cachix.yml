@@ -25,7 +25,7 @@ jobs:
       fail-fast: false
       matrix:
         package:
-          # - bilibili-video-downloader
+          - bilibili-video-downloader
           - sing-box-beta
           - dbx
           - libfprint

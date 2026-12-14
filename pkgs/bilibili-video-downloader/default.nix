@@ -1,73 +1,63 @@
 {
   lib,
-  rustPlatform,
   stdenv,
-  fetchFromGitHub,
-  pkg-config,
-  nodejs,
-  pnpm_11,
-  fetchPnpmDeps,
-  pnpmConfigHook,
-  wrapGAppsHook4,
-  webkitgtk_4_1,
-  openssl,
-  ffmpeg,
-  cargo-tauri,
+  fetchurl,
+  autoPatchelfHook,
+  dpkg,
+  wrapGAppsHook3,
+  cairo,
+  gdk-pixbuf,
+  glib,
   glib-networking,
+  gtk3,
+  libsoup_3,
+  openssl,
+  webkitgtk_4_1,
   makeDesktopItem,
   copyDesktopItems,
 }:
 
-rustPlatform.buildRustPackage (finalAttrs: {
+stdenv.mkDerivation (finalAttrs: {
   pname = "bilibili-video-downloader";
-  version = "0.2.0";
+  version = "0.2.1";
 
-  __structuredAttrs = true;
-
-  src = fetchFromGitHub {
-    owner = "lanyeeee";
-    repo = "bilibili-video-downloader";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-l0+CTu5jl3EzpBFmvqnrS3a7lwaV4zRtZV8GKH5Wwi4=";
-  };
-
-  pnpmDeps = fetchPnpmDeps {
-    inherit (finalAttrs) pname version src;
-    pnpm = pnpm_11;
-    fetcherVersion = 4;
-    hash = "sha256-kwORI+j+GSBvuyLdlBmVFYMwyIoYgv2QYhKpBwn+RSE=";
+  src = fetchurl {
+    url = "https://github.com/lanyeeee/bilibili-video-downloader/releases/download/v${finalAttrs.version}/bilibili-video-downloader_${finalAttrs.version}_linux_amd64.deb";
+    hash = "sha256-Mhkywu24EUaxXWUt2NLzek1JIbW5nlnd8FRpXpHaZXA=";
   };
 
   nativeBuildInputs = [
-    pkg-config
-    nodejs
-    pnpm_11
-    pnpmConfigHook
-    cargo-tauri.hook
-    wrapGAppsHook4
+    autoPatchelfHook
+    dpkg
+    wrapGAppsHook3
     copyDesktopItems
   ];
 
   buildInputs = [
-    ffmpeg
-  ]
-  ++ lib.optionals stdenv.hostPlatform.isLinux [
+    (lib.getLib stdenv.cc.cc)
+    cairo
+    gdk-pixbuf
+    glib
+    glib-networking
+    gtk3
+    libsoup_3
     openssl
     webkitgtk_4_1
-    glib-networking
   ];
 
-  cargoRoot = "src-tauri";
-  buildAndTestSubdir = finalAttrs.cargoRoot;
-
-  preBuild = ''
-    rm -rf src-tauri/ffmpeg
-    mkdir -p src-tauri/ffmpeg
-    ln -s ${ffmpeg}/bin/ffmpeg src-tauri/ffmpeg/com.lanyeeee.bilibili-video-downloader-ffmpeg-${stdenv.hostPlatform.config}
-    pnpm build
+  unpackPhase = ''
+    runHook preUnpack
+    dpkg -x "$src" .
+    runHook postUnpack
   '';
 
-  cargoHash = "sha256-ICZtSWDWho3UVTMVb4CfAbOSopKXyQEJ/A15BGBLdr0=";
+  installPhase = ''
+    runHook preInstall
+    mkdir -p "$out/share"
+    cp -r usr/bin "$out/bin"
+    cp -r usr/share/icons "$out/share/icons"
+    runHook postInstall
+  '';
 
   desktopItems = [
     (makeDesktopItem {
@@ -84,7 +74,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     description = "Gui tool for downloading Bilibili videos";
     homepage = "https://github.com/lanyeeee/bilibili-video-downloader";
     license = lib.licenses.mit;
-    platforms = lib.platforms.linux;
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+    platforms = [ "x86_64-linux" ];
     maintainers = [
       {
         name = "rxda";
