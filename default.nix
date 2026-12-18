@@ -15,6 +15,7 @@ in
 
   bilibili-video-downloader = callPackage ./pkgs/bilibili-video-downloader { };
   dbx = callPackage ./pkgs/dbx { };
+  deepseek-harness = callPackage ./pkgs/deepseek-harness { };
   orca = callPackage ./pkgs/orca { };
   sing-box-beta = callPackage ./pkgs/sing-box-beta { };
   workbuddy = callPackage ./pkgs/workbuddy { };

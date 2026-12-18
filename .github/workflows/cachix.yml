@@ -28,6 +28,7 @@ jobs:
           - bilibili-video-downloader
           - sing-box-beta
           - dbx
+          - deepseek-harness
           - libfprint
           - fprintd
           - orca

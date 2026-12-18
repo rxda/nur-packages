@@ -28,6 +28,7 @@
           bilibili-video-downloader = nurPkgs.bilibili-video-downloader;
           fprintd = nurPkgs.fprintd;
           dbx = nurPkgs.dbx;
+          deepseek-harness = nurPkgs.deepseek-harness;
           libfprint = nurPkgs.libfprint;
           orca = nurPkgs.orca;
           sing-box-beta = nurPkgs.sing-box-beta;
