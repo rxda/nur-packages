@@ -1,0 +1,82 @@
+name: Update packages
+
+on:
+  schedule:
+    # Daily at 03:00 UTC.
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-packages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update package sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v31.10.6
+        with:
+          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # nix-update follows the package's source URL (GitHub release, tag,
+      # etc.), bumps the version, recalculates fixed-output hashes (including
+      # pnpmDeps/vendorHash), and --build verifies the result before anything
+      # is committed. The two pre-release packages need --version unstable.
+      - name: Update packages
+        shell: bash
+        run: |
+          set -uo pipefail
+
+          packages=(
+            bilibili-video-downloader
+            cc-switch
+            dbx
+            deepseek-harness
+            orca
+            sing-box-beta
+          )
+
+          failed=0
+          for pkg in "${packages[@]}"; do
+            echo "::group::Update $pkg"
+            case "$pkg" in
+              deepseek-harness|sing-box-beta)
+                version_args=(--version unstable)
+                ;;
+              *)
+                version_args=()
+                ;;
+            esac
+
+            if ! nix develop .#default --command \
+              nix-update --flake "$pkg" "${version_args[@]}" --build --format; then
+              echo "::warning::nix-update failed for $pkg; discarding its changes"
+              # Do not commit a half-written version/hash update.
+              git checkout -- "pkgs/$pkg"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+
+          if git diff --quiet -- pkgs; then
+            echo "No package updates available."
+            exit "$failed"
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pkgs
+          git commit -m "chore(nur): automatic package updates"
+          git push
+
+          exit "$failed"

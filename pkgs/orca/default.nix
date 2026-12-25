@@ -61,6 +61,7 @@
   xdg-utils,
   xvfb,
   xvfb-run,
+  nix-update-script,
 }:
 
 let
@@ -258,6 +259,8 @@ stdenv.mkDerivation (finalAttrs: {
     from gi.repository import Atspi, Gdk, GdkPixbuf
     '
   '';
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "ADE for working with a fleet of parallel coding agents";

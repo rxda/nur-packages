@@ -47,6 +47,7 @@
         devShells.default = pkgs.mkShell {
           packages = [
             pkgs.nixfmt
+            pkgs.nix-update
           ];
         };
 

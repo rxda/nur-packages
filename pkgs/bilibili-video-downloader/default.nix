@@ -15,6 +15,7 @@
   webkitgtk_4_1,
   makeDesktopItem,
   copyDesktopItems,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -69,6 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
       categories = [ "Video" ];
     })
   ];
+
+  passthru.updateScript = nix-update-script { };
 
   meta = {
     description = "Gui tool for downloading Bilibili videos";

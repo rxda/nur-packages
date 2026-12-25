@@ -23,6 +23,45 @@ nix build .#sing-box-beta
 nix build .#workbuddy
 ```
 
+## Automatic updates
+
+The `Update packages` GitHub Actions workflow (`.github/workflows/update.yml`)
+runs daily and can also be triggered manually from the Actions tab. It uses
+[`nix-update`](https://github.com/Mic92/nix-update) with each package's
+and each package's `passthru.updateScript`:
+
+```sh
+# Locally enter the dev shell (provides nix-update and nixfmt)
+nix develop
+
+# Update one package, including hashes and a build check
+nix-update --flake cc-switch --build --format
+
+# Pre-release packages
+nix-update --flake deepseek-harness --version unstable --build --format
+nix-update --flake sing-box-beta --version unstable --build --format
+```
+
+The workflow only commits when a package builds successfully, and skips
+packages with no new upstream release. `deepseek-harness` and
+`sing-box-beta` track pre-releases and are updated with
+`--version unstable`. Their `passthru.updateScript` also passes this flag, so
+`nix-update --flake <package> --use-update-script` works as well.
+
+The following packages are intentionally excluded:
+
+- `fprintd` is pinned to 1.94.3 because newer releases require a newer
+  libfprint than the 0c1a fork provides.
+- `libfprint` tracks a specific commit of the `pustoslov/libfprint-0c1a`
+  fork rather than a standard release lineage.
+- `workbuddy` does not publish a machine-readable release feed/versioned
+  GitHub release URL that nix-update can follow, so it is updated manually.
+
+For a new package, add `nix-update-script` to its function arguments and set
+`passthru.updateScript = nix-update-script { };` (add
+`extraArgs = [ "--version" "unstable" ];` if it tracks pre-releases), then add
+its name to the matrix in `.github/workflows/update.yml`.
+
 ## Packages
 
 - `bilibili-video-downloader`

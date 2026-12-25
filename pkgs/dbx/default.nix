@@ -18,6 +18,7 @@
   libsoup_3,
   wayland,
   webkitgtk_4_1,
+  nix-update-script,
 }:
 
 stdenv.mkDerivation (finalAttrs: {
@@ -81,6 +82,8 @@ stdenv.mkDerivation (finalAttrs: {
     runHook postInstall
   '';
 
+  passthru.updateScript = nix-update-script { };
+
   meta = {
     description = "Open-source database management tool";
     homepage = "https://github.com/t8y2/dbx";
@@ -88,6 +91,11 @@ stdenv.mkDerivation (finalAttrs: {
     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
     platforms = [ "x86_64-linux" ];
     mainProgram = "dbx";
-    maintainers = with lib.maintainers; [ rxda ];
+    maintainers = [
+      {
+        name = "rxda";
+        github = "rxda";
+      }
+    ];
   };
 })
