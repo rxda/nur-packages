@@ -23,11 +23,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "dbx";
-  version = "0.6.74";
+  version = "0.6.84";
 
   src = fetchurl {
     url = "https://github.com/t8y2/dbx/releases/download/v${finalAttrs.version}/DBX_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-/Va7yBv1VLnoQXy0hfeM6klr4/f5LAm7PPSnBjn2kvk=";
+    hash = "sha256-zVam47znA009JoTlNclk7l4/qtOCAm0Smx2P3k5jqHc=";
   };
 
   nativeBuildInputs = [
