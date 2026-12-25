@@ -14,6 +14,7 @@ in
   overlays = import ./overlays;
 
   bilibili-video-downloader = callPackage ./pkgs/bilibili-video-downloader { };
+  cc-switch = callPackage ./pkgs/cc-switch { };
   dbx = callPackage ./pkgs/dbx { };
   deepseek-harness = callPackage ./pkgs/deepseek-harness { };
   orca = callPackage ./pkgs/orca { };

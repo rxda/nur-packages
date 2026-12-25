@@ -26,6 +26,7 @@
       {
         packages = {
           bilibili-video-downloader = nurPkgs.bilibili-video-downloader;
+          cc-switch = nurPkgs.cc-switch;
           fprintd = nurPkgs.fprintd;
           dbx = nurPkgs.dbx;
           deepseek-harness = nurPkgs.deepseek-harness;
@@ -36,7 +37,9 @@
         };
 
         checks = {
+          cc-switch = nurPkgs.cc-switch;
           dbx = nurPkgs.dbx;
+          deepseek-harness = nurPkgs.deepseek-harness;
           libfprint = nurPkgs.libfprint;
           workbuddy = nurPkgs.workbuddy;
         };

@@ -32,6 +32,7 @@ jobs:
           - libfprint
           - fprintd
           - orca
+          - deepseek-harness
 
     steps:
       - name: Checkout
