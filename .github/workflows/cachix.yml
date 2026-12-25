@@ -26,13 +26,12 @@ jobs:
       matrix:
         package:
           - bilibili-video-downloader
-          - sing-box-beta
+          - cc-switch
           - dbx
           - deepseek-harness
           - libfprint
           - fprintd
           - orca
-          - deepseek-harness
 
     steps:
       - name: Checkout
