@@ -8,24 +8,16 @@
 
 buildGoModule rec {
   pname = "sing-box";
-  version = "1.13.4-beta.3";
+  version = "1.15.0-beta.6";
 
   src = fetchFromGitHub {
     owner = "SagerNet";
     repo = "sing-box";
     rev = "v${version}";
-    hash = "sha256-lAieNuT8A4Ip3zRgNH2iyAoiGMJ4RUoVXX8kfv9yswE=";
+    hash = "sha256-Ip5U1YA9iCdkSCNmJDlhc6LooNEf0C2hUcZ+Wi4S5Po=";
   };
 
-  GOEXPERIMENT = "greenteagc,jsonv2";
-
-  overrideModAttrs = (
-    _: {
-      GOEXPERIMENT = "greenteagc,jsonv2";
-    }
-  );
-
-  vendorHash = "sha256-mfgCwTXwd6T1mzmHR3tTF4aKtfn4ehztVyeXrtEKDsk=";
+  vendorHash = "sha256-oKdWdaGDSC57JXlOAqc7kHuy/hK4239iKqJHIUpgq4s=";
 
   tags = [
     "with_quic"
@@ -54,7 +46,6 @@ buildGoModule rec {
       --replace-fail "/bin/kill" "${coreutils}/bin/kill"
     install -Dm444 -t "$out/lib/systemd/system/" release/config/sing-box{,@}.service
 
-    install -Dm444 release/config/sing-box.rules $out/share/polkit-1/rules.d/sing-box.rules
     install -Dm444 release/config/sing-box-split-dns.xml $out/share/dbus-1/system.d/sing-box-split-dns.conf
   '';
 
