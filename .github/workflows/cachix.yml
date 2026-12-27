@@ -35,7 +35,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install Nix
         uses: cachix/install-nix-action@v31.10.6
@@ -131,7 +131,7 @@ jobs:
 
       - name: Restore build marker
         id: build-marker
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: .build-markers/${{ matrix.package }}
           key: nix-build-${{ runner.os }}-${{ matrix.package }}-${{ steps.package-hash.outputs.drv_hash }}
@@ -154,7 +154,7 @@ jobs:
 
       - name: Save build marker
         if: steps.build-marker.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: .build-markers/${{ matrix.package }}
           key: nix-build-${{ runner.os }}-${{ matrix.package }}-${{ steps.package-hash.outputs.drv_hash }}
