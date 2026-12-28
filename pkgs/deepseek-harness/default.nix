@@ -15,6 +15,8 @@
   testers,
 }:
 
+# copy from https://raw.githubusercontent.com/zz0-0/nixpkgs/refs/heads/deepseek-harness-0.4.0-rc.1/pkgs/by-name/de/deepseek-harness/package.nix
+
 let
   runtimePath = lib.makeBinPath (
     [ pnpm_11 ] ++ lib.optionals stdenv.hostPlatform.isLinux [ bubblewrap ]
@@ -22,7 +24,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "deepseek-harness";
-  version = "0.4.0-alpha.1";
+  version = "0.4.0-rc.1";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -31,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "deepseek-ai";
     repo = "deepseek-harness";
     tag = "dsh-v${finalAttrs.version}";
-    hash = "sha256-leV/YSUoDpRkjWo26Qzrgwp1dEl1uUvaNdLqQ0Gs6ps=";
+    hash = "sha256-HO3T8easFdaiG8zrJf/dmZuGf5qa2Pk217PfV0ykZkM=";
 
     # Capture the commit hash at fetch time to avoid git build dependency
     leaveDotGit = true;
@@ -54,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-H/Zn7G5JftRR2nVNnaHdBH67NSPlE149IUaHpLkx754=";
+    hash = "sha256-NsJdcUyez25Xjg4t12noUw13K8PWqdZptPJ71rhzSWk=";
   };
 
   nativeBuildInputs = [
@@ -65,7 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
     makeBinaryWrapper
   ];
 
+  # tsrs (used by `build`) ships an FHS-linked native binary that cannot
+  # execute in the Nix sandbox. Select the pure-JS TypeScript compiler instead.
   preBuild = ''
+    export DSH_TYPESCRIPT_COMPILER=typescript6
     export DSH_CLIENT_COMMIT_HASH=$(cat $src/.git-commit)
     export DSH_CLIENT_BUILD_PROFILE="official";
   '';
