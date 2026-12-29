@@ -19,5 +19,6 @@ in
   deepseek-harness = callPackage ./pkgs/deepseek-harness { };
   orca = callPackage ./pkgs/orca { };
   sing-box-beta = callPackage ./pkgs/sing-box-beta { };
+  winc = callPackage ./pkgs/winc { };
   workbuddy = callPackage ./pkgs/workbuddy { };
 }

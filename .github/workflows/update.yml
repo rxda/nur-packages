@@ -44,6 +44,7 @@ jobs:
             deepseek-harness
             orca
             sing-box-beta
+            winc
           )
 
           failed=0

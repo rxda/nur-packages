@@ -20,6 +20,7 @@ nix build .#dbx
 nix build .#deepseek-harness
 nix build .#orca
 nix build .#sing-box-beta
+nix build .#winc
 nix build .#workbuddy
 ```
 
@@ -72,6 +73,7 @@ its name to the matrix in `.github/workflows/update.yml`.
 - `deepseek-harness`
 - `orca`
 - `sing-box-beta`
+- `winc`
 - `workbuddy`
 
 `libfprint` builds the [`libfprint-0c1a`](https://github.com/pustoslov/libfprint-0c1a) fork, and `fprintd` is the matching daemon built against it.
@@ -79,6 +81,8 @@ its name to the matrix in `.github/workflows/update.yml`.
 `dbx` repackages the upstream x86_64 Linux Debian binary directly; it does not build DBX from source.
 
 `orca` repackages the upstream x86_64 Linux Debian bundle of [stablyai/orca](https://github.com/stablyai/orca), following the runtime environment of [`numtide/llm-agents.nix`](https://github.com/numtide/llm-agents.nix/blob/main/packages/orca/package.nix). Linux computer use needs an AT-SPI session, e.g. `services.gnome.at-spi2-core.enable = true;`.
+
+`winc` repackages the upstream x86_64 Linux Debian release of [DEEIX-AI/Winc](https://github.com/DEEIX-AI/Winc), including its desktop entries, icons, MIME type and file-manager actions. Optional PDF previews use `poppler-utils`.
 
 `workbuddy` is unfree, so consumers may need to set:
 

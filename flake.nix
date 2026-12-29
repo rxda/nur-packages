@@ -33,6 +33,7 @@
           libfprint = nurPkgs.libfprint;
           orca = nurPkgs.orca;
           sing-box-beta = nurPkgs.sing-box-beta;
+          winc = nurPkgs.winc;
           workbuddy = nurPkgs.workbuddy;
         };
 
@@ -41,6 +42,7 @@
           dbx = nurPkgs.dbx;
           deepseek-harness = nurPkgs.deepseek-harness;
           libfprint = nurPkgs.libfprint;
+          winc = nurPkgs.winc;
           workbuddy = nurPkgs.workbuddy;
         };
 
