@@ -24,7 +24,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "deepseek-harness";
-  version = "0.4.1-alpha.1";
+  version = "0.4.1-alpha.2";
 
   strictDeps = true;
   __structuredAttrs = true;
@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "deepseek-ai";
     repo = "deepseek-harness";
     tag = "dsh-v${finalAttrs.version}";
-    hash = "sha256-CJGnY/iV7zaXPyDHIei/RIueZC7FUpa/K+BJpgq0GSw=";
+    hash = "sha256-VuXfn5coB0vSNC71dRz7khBg7muJTR/ka9lNhyYYcE0=";
 
     # Capture the commit hash at fetch time to avoid git build dependency
     leaveDotGit = true;
@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_11;
     fetcherVersion = 4;
-    hash = "sha256-yPMtZ1i6g4PQlI87i4jZwiYg+r0H6F3XOtBQ7jALFyw=";
+    hash = "sha256-Y5a8Ya1jj5RNGGzD60rYfq9Hi3QBUCwrKDf1uRhhqEI=";
   };
 
   nativeBuildInputs = [
